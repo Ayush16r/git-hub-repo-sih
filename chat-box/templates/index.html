@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealX-AI Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="chat-container">
+
+    <!-- Header -->
+    <div class="chat-header">
+      <h2>🤖 HealX-AI</h2>
+      <p>Your personal symptom assistant</p>
+      <button id="themeToggle">🌙</button>
+    </div>
+
+    <!-- Chat messages -->
+    <div id="chatbox" class="chat-box"></div>
+
+    <!-- Input -->
+    <div class="chat-input">
+      <input type="text" id="message" placeholder="Describe your symptoms..." autofocus />
+      <button id="sendBtn">Send</button>
+    </div>
+
+    <p class="note">⚠️ Not medical advice. Always consult a doctor.</p>
+  </div>
+
+  <script>
+    const chatbox = document.getElementById("chatbox");
+    const msgInput = document.getElementById("message");
+    const sendBtn = document.getElementById("sendBtn");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Dark/Light toggle
+    let dark = true;
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      dark = !dark;
+      themeToggle.innerText = dark ? "🌙" : "☀️";
+    });
+
+    // Append messages
+    function appendMessage(sender, text, card=false) {
+      const msgDiv = document.createElement("div");
+      msgDiv.classList.add("msg", sender);
+      if(card) {
+        msgDiv.classList.add("card");
+        msgDiv.innerHTML = text;
+      } else {
+        msgDiv.innerText = text;
+      }
+      chatbox.appendChild(msgDiv);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    // Typing effect
+    async function typeMessage(text, sender="bot", card=false) {
+      let temp = "";
+      for(let i=0;i<text.length;i++){
+        temp += text[i];
+        appendMessage(sender, temp, card);
+        if(i<text.length-1) chatbox.lastChild.remove();
+        await new Promise(r=>setTimeout(r, 15));
+      }
+    }
+
+    // Send message
+    async function sendMessage() {
+      const msg = msgInput.value.trim();
+      if(!msg) return;
+
+      appendMessage("user", `You: ${msg}`);
+      msgInput.value = "";
+      msgInput.focus();
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({message: msg})
+        });
+        const data = await res.json();
+
+        // Create card for structured info
+        const conditions = data.reply.split(", ").map(c=>`<li>${c}</li>`).join("");
+        const cardHTML = `
+          <div class="card-content">
+            <h4>Possible Conditions:</h4>
+            <ul>${conditions}</ul>
+          </div>
+        `;
+        await typeMessage("HealX-AI has analyzed your symptom...", "bot");
+        appendMessage("bot", cardHTML, true);
+
+      } catch(err){
+        await typeMessage("🤖 Error connecting to server. Please try again.", "bot");
+      }
+    }
+
+    msgInput.addEventListener("keypress", (e)=>{ if(e.key==="Enter") sendMessage(); });
+    sendBtn.addEventListener("click", sendMessage);
+  </script>
+</body>
+</html>

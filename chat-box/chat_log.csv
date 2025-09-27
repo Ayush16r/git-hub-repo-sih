@@ -1,0 +1,44 @@
+timestamp,user_input,detected_symptoms,conditions
+2025-09-15T23:18:39.423683,confusion,,"Stroke, Infection, Head Injury"
+2025-09-15T23:18:50.163696,asthama,,"Did you mean: asthma, copd?"
+2025-09-15T23:18:54.040724,yes,,🤖 I’m not sure. Please consult a doctor.
+2025-09-15T23:19:00.433843,copd,,🤖 I’m not sure. Please consult a doctor.
+2025-09-15T23:19:05.676653,asthama,,"Did you mean: asthma, copd?"
+2025-09-15T23:19:10.648336,asthma,,"Did you mean: asthma, copd?"
+2025-09-15T23:21:33.716896,hey,"""hey","please type your symptom here"""
+2025-09-15T23:21:49.780881,confusin,,🤖 I’m not sure. Please consult a doctor.
+2025-09-15T23:21:53.387672,confusion,,"Stroke, Infection, Head Injury"
+2025-09-15T23:22:32.493991,confusion,,"Stroke, Infection, Head Injury"
+2025-09-15T23:22:36.758039,headache,,🤖 I’m not sure. Please consult a doctor.
+2025-09-15T23:23:15.169687,confusion,,"Stroke, Infection, Head Injury"
+2025-09-16T00:01:32.700780,fever,fever,"Flu, Dengue, Malaria, Typhoid
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches."
+2025-09-16T00:01:42.962031,body apin,,Did you mean: body aches?
+2025-09-16T00:01:45.880797,yes,,🤖 I’m not sure. Please consult a doctor.
+2025-09-16T00:10:24.957091,hey,,"hey, please type your symptom here"
+2025-09-16T00:10:30.922988,i have fever,fever,"Flu, Dengue, Malaria, Typhoid
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches."
+2025-09-16T00:11:01.928827,i am feeling pressure and cough,cough,"Flu, Common Cold, Asthma, Bronchitis
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches.
+💡 Asthma: A respiratory condition causing shortness of breath, wheezing, and coughing."
+2025-09-16T00:13:03.652098,"i am feeling cold, cough, fever and body pain","cough, fever","Did you mean: cold feet, cold feet, cold hands and feet?; Flu, Common Cold, Asthma, Bronchitis; Flu, Dengue, Malaria, Typhoid
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches.
+💡 Asthma: A respiratory condition causing shortness of breath, wheezing, and coughing.
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches."
+2025-09-16T00:13:46.929966,"i am feeling cold, cough, fever and body pain","cough, fever","Did you mean: cold feet, cold feet, cold hands and feet?; Flu, Common Cold, Asthma, Bronchitis; Flu, Dengue, Malaria, Typhoid
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches.
+💡 Asthma: A respiratory condition causing shortness of breath, wheezing, and coughing.
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches."
+2025-09-16T00:25:35.476184,hey,,"hey, please type your symptom here"
+2025-09-16T00:25:49.358590,fever,fever,"Flu, Dengue, Malaria, Typhoid
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches."
+2025-09-16T00:47:12.175430,i have cold too,,🤖 I’m not sure. Please consult a doctor.
+2025-09-16T00:47:34.532758,i am feeling cough,cough,"Flu, Common Cold, Asthma, Bronchitis
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches.
+💡 Asthma: A respiratory condition causing shortness of breath, wheezing, and coughing."
+2025-09-16T00:55:09.751127,hey,,"hey, please type your symptom here"
+2025-09-16T00:56:01.544753,i am feeling fever,fever,"Flu, Dengue, Malaria, Typhoid
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches."
+2025-09-16T00:59:14.898617,hey,,"hey, please type your symptom here"
+2025-09-16T00:59:22.662411,i have some fever,fever,"Flu, Dengue, Malaria, Typhoid
+💡 Flu: Viral infection causing fever, fatigue, cough, and body aches."
